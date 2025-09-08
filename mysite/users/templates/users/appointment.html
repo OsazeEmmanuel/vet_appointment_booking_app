@@ -1,0 +1,64 @@
+{% extends "myapp/index.html" %}
+
+{% block body %}
+
+<!-- <div class="container py-5">
+        <div class="row align-items-center">
+      
+        <!-- Dog Image (takes half width) -->
+            <!-- <div class="col-md-6">
+                <img src="https://media.istockphoto.com/id/2207471259/photo/dog-being-at-a-salon.webp?a=1&b=1&s=612x612&w=0&k=20&c=KfqcWhg7y7etrQkaqIaCltmy_fV4npSoi4v1u9VvR8c=" alt="Cute Pet Dog" class="img-fluid rounded shadow">
+            </div> --> -->
+
+        <!-- Content (other half) -->
+            
+            <!-- templates/appointments/book_appointment.html -->
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <img src="https://media.istockphoto.com/id/2207471259/photo/dog-being-at-a-salon.webp?a=1&b=1&s=612x612&w=0&k=20&c=KfqcWhg7y7etrQkaqIaCltmy_fV4npSoi4v1u9VvR8c=" alt="Cute Pet Dog" class="img-fluid rounded shadow">
+        </div>
+        <div class="col-md-6">
+        <div class="card shadow-lg rounded-4">
+            <div class="card-header bg-primary text-white text-center">
+            <h4 class="mb-0">Book an Appointment</h4>
+            </div>
+            <div class="card-body p-4">
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+
+                <!-- Render each field with Bootstrap -->
+                {% for field in form %}
+                <div class="mb-3">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.errors %}
+                    <div class="text-danger small">
+                        {{ field.errors }}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    Book Now
+                </button>
+                </div>
+            </form>
+            </div>
+            <div class="card-footer text-center text-muted">
+            Need help? <a href="{% url 'contact' %}" class="text-decoration-none">Contact Us</a>
+            </div>
+        </div>
+    </div>
+  </div>
+</div>
+
+
+        </div>
+    </div>
+
+
+{% endblock %}
